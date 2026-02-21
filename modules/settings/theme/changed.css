@@ -1,0 +1,23 @@
+@keyframes animationThemeChanged {
+    0% {
+        background-color: #ffffffff;
+    }
+
+    50% {
+        background-color: #ffffffff;
+    }
+
+    100% {
+        background-color: #ffffff00;
+    }
+}
+
+div#themeAnimationHandler {
+    animation: animationThemeChanged 5s linear 0s 1 reverse;
+    background-color: #00000000;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100vw;
+    height:100vh;
+}

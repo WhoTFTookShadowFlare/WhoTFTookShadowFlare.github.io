@@ -1,0 +1,41 @@
+:root {
+    --bg-angle: 50deg;
+    --bg-light: linear-gradient(var(--bg-angle), #ffffff, #c4c4c4);
+    --bg-dark: linear-gradient(var(--bg-angle), #343434, #202020);
+    --bg-current: var(--bg-dark);
+
+    --text-light: #343434;
+    --text-dark: #ffffff;
+    --text-current: var(--text-dark);
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    background-image: var(--bg-current);
+    color: var(--text-current);
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+#navbar {
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 5%;
+}
+
+#navbar > .navbar_entry {
+    height: 100%;
+    aspect-ratio: 1;
+}
+
+button#navbar_settings {
+    float: right;
+}
