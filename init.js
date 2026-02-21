@@ -13,5 +13,5 @@ MODULES.forEach((mod) => {
     loadModule(mod);
 });
 
-Core.gotoPage("/home.html");
+Core.gotoPage("/pages/home.html");
 document.getElementById("siteInit").remove();

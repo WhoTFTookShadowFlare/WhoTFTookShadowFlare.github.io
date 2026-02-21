@@ -44,17 +44,34 @@ export function addNavbarElement(cssIDSuffix, leadsTo) {
     DIV_NAVBAR.appendChild(instance);
 }
 
-const DIV_PAGE_FAILURE = document.getElementById("missingPage");
+class PageLoadError extends Error {
+    constructor(page, statusCode) {
+        super();
+        this.page = page;
+        this.statusCode = statusCode;
+    }
+
+    toString() {
+        return `Failed to load page "${this.page}" with error ${this.statusCode}`;
+    }
+}
+
+const DIV_PAGE_FAILURE = document.getElementById("loadError");
 const DIV_PAGE_LOADING = document.getElementById("loadPageThrobber");
 const DIV_PAGE_DISPLAY = document.getElementById("pageContent");
 export function gotoPage(page) {
     DIV_PAGE_DISPLAY.setAttribute("hidden", "");
+    DIV_PAGE_FAILURE.setAttribute("hidden", "");
     DIV_PAGE_LOADING.removeAttribute("hidden");
 
     fetch(page)
-        .then(response => response.text())
+        .then(response => {
+            if(!response.ok) {
+                throw new PageLoadError(page, response.status);
+            }
+            return response.text();
+        })
         .then(text => {
-            
             let spawnDoc = Document.parseHTMLUnsafe(text);
             let docContent = document.adoptNode(spawnDoc.body);
             docContent.childNodes.forEach(child => {
@@ -67,6 +84,7 @@ export function gotoPage(page) {
             DIV_PAGE_DISPLAY.removeAttribute("hidden");
         })
         .catch(reason => {
+            console.error(reason.toString());
             DIV_PAGE_LOADING.setAttribute("hidden", "");
             DIV_PAGE_FAILURE.removeAttribute("hidden");
         });
@@ -76,4 +94,4 @@ export function gotoPage(page) {
     });
 }
 
-addNavbarElement("home", "/home.html");
+addNavbarElement("home", "/pages/home.html");
