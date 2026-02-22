@@ -1,0 +1,32 @@
+<body>
+    <script id="loadSite" type="module" src="/pages/loadSite.js" from="/pages/home.html"></script>
+    <link rel="stylesheet" href="/modules/settings/configPage.css">
+    <script type="module" src="/modules/settings/configPage.js"></script>
+    <div class="optionsList">
+        <table>
+            <tr>
+                <th>Option</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td class="sectionHeader" colspan="2">Graphics</td>
+            </tr>
+            <tr>
+                <td>Theme</td>
+                <td>
+                    <select id="gfx_theme">
+                        <option value="0">Dark</option>
+                        <option value="1">Light</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>UI Scale</td>
+                <td>
+                    <input id="gfx_uiscale" type="range" min="0.25" max="5" value="1" step="0.25">
+                </td>
+            </tr>
+        </table>
+        <button id="save">Save</button>
+    </div>
+</body>

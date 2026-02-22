@@ -13,5 +13,12 @@ MODULES.forEach((mod) => {
     loadModule(mod);
 });
 
-Core.gotoPage("/pages/home.html");
+let goingTo = "/pages/home.html";
+
+const url = new URL(window.location.toString());
+for(const [key, value] of url.searchParams) {
+    if(key == "goto") goingTo = value;
+}
+
+Core.gotoPage(goingTo);
 document.getElementById("siteInit").remove();

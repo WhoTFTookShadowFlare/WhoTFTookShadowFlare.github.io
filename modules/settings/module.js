@@ -1,4 +1,4 @@
-import { addNavbarElement } from "/modules/core/module.js";
+import * as Core from "/modules/core/module.js";
 
 export class OptionChangedEvent extends Event {
     static EVENT_NAME = "optionChanged";
@@ -11,7 +11,8 @@ export class OptionChangedEvent extends Event {
 }
 
 export const Options = {
-    Theme: "Theme"
+    Theme: "theme",
+    UIScale: "ui-scale"
 };
 
 export const Theme = {
@@ -19,7 +20,20 @@ export const Theme = {
     LIGHT: 1
 };
 
-var settings = {}
+const STORAGE_KEY_SETTINGS = "settings";
+
+var settings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+if(settings === null) settings = {};
+else settings = JSON.parse(settings);
+
+if(getTheme() == Theme.LIGHT) {
+    document.body.style.setProperty("--bg-current", "--bg-light");
+    document.body.style.setProperty("--text-current", "--text-light");
+}
+
+export function saveSettings() {
+    localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+}
 
 export function getSettingOrDefault(option, value) {
     if(option in settings) {
@@ -35,13 +49,18 @@ export function setSetting(option, value) {
 
 // Pre-made getters for each setting
 export function getTheme() { return getSettingOrDefault(Options.Theme, Theme.DARK); }
+export function getUIScale() { return getSettingOrDefault(Options.UIScale, 1.0); }
 
 document.addEventListener(OptionChangedEvent.EVENT_NAME, (event) => {
     switch(event.option) {
         case Options.Theme:
-            spawnElementFromFile("/modules/settings/theme/changed.html");
+            Core.spawnElementFromFile("/modules/settings/theme/changed.html");
+            break;
+        case Options.UIScale:
+            document.body.style.setProperty("--ui-scale", event.value);
+            break;
         default:
     }
 });
 
-addNavbarElement("settings", "/modules/settings/configPage.html");
+Core.addNavbarElement("settings", "/modules/settings/configPage.html");

@@ -73,10 +73,9 @@ export function gotoPage(page) {
         })
         .then(text => {
             let spawnDoc = Document.parseHTMLUnsafe(text);
-            let docContent = document.adoptNode(spawnDoc.body);
-            docContent.childNodes.forEach(child => {
-                DIV_PAGE_DISPLAY.appendChild(child);
-            });
+            let docContent = document.importNode(spawnDoc.body, true);
+            while(docContent.childNodes.length > 0)
+                DIV_PAGE_DISPLAY.appendChild(docContent.childNodes[0]);
 
             DIV_PAGE_DISPLAY.querySelectorAll("script").forEach(script => reloadScript(script));
 
@@ -89,9 +88,8 @@ export function gotoPage(page) {
             DIV_PAGE_FAILURE.removeAttribute("hidden");
         });
     
-    DIV_PAGE_DISPLAY.childNodes.forEach(child => {
-        child.remove();
-    });
+    while(DIV_PAGE_DISPLAY.childNodes.length > 0)
+        DIV_PAGE_DISPLAY.childNodes[0].remove();
 }
 
 addNavbarElement("home", "/pages/home.html");

@@ -1,3 +1,9 @@
+@property --ui-scale {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1.0;
+}
+
 :root {
     --bg-angle: 50deg;
     --bg-light: linear-gradient(var(--bg-angle), #ffffff, #c4c4c4);
@@ -18,7 +24,7 @@ body {
     background-image: var(--bg-current);
     color: var(--text-current);
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     overflow-x: hidden;
     overflow-y: scroll;
 }
@@ -28,7 +34,15 @@ body {
     top: 0px;
     left: 0px;
     width: 100%;
-    height: 5%;
+    height: calc(5vh * var(--ui-scale));
+
+    overflow-x: scroll;
+    overflow-y: hidden;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
 }
 
 #navbar > .navbar_entry {
@@ -36,6 +50,13 @@ body {
     aspect-ratio: 1;
 }
 
-button#navbar_settings {
-    float: right;
+#navbar > .navbar_entry > div {
+    height: 100%;
+    width: 100%;
+}
+
+#navbar_settings > div {
+    background-image: url("/icon_settings.svg");
+    background-size: cover;
+    background-repeat: no-repeat;
 }

@@ -42,6 +42,9 @@ export function isCompleted(id) {
 }
 
 export function setupAchievementPlaque(plaque) {
+    if(achievementDisplayQueue.length == 0) return;
+    if(achievementDisplayQueue[0] == undefined) return;
+
     plaque.removeAttribute("id");
     plaque.className = "achievementPlaque";
     plaque.setAttribute("achievementID", achievementDisplayQueue[0]);
@@ -55,6 +58,7 @@ export function setupAchievementPlaque(plaque) {
     plaque.style.setProperty("--offset-y", achievementSpawnedPlaques.length);
 
     plaque.onanimationend = (evt) => {
+        console.log("DONE");
         achievementSpawnedPlaques[0].remove();
         achievementSpawnedPlaques = achievementSpawnedPlaques.splice(1);
         
