@@ -1,4 +1,7 @@
+import * as Core from "/modules/core/module.js";
 import * as Config from "/modules/settings/module.js";
+
+Core.setTitle("Settings");
 
 const BTN_SAVE = document.getElementById("save");
 BTN_SAVE.onclick = (evt) => Config.saveSettings();

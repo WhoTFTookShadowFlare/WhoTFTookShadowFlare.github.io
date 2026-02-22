@@ -58,7 +58,6 @@ export function setupAchievementPlaque(plaque) {
     plaque.style.setProperty("--offset-y", achievementSpawnedPlaques.length);
 
     plaque.onanimationend = (evt) => {
-        console.log("DONE");
         achievementSpawnedPlaques[0].remove();
         achievementSpawnedPlaques = achievementSpawnedPlaques.splice(1);
         
@@ -73,7 +72,7 @@ export function setupAchievementPlaque(plaque) {
 
 function achievementShowPlaque() {
     if(achievementDisplayQueue.length == 0) return;
-    Core.spawnElementFromFile("/modules/achievements/plaque/plaque.html");
+    Core.spawnElementFromFile("/modules/achievements/plaque/plaque.html", document.getElementById("module_achievement_plaqueContainer"));
     achievementPlaqueCount += 1;
 }
 
@@ -85,3 +84,11 @@ document.addEventListener(AchievementGetEvent.EVENT_NAME, (evt) => {
 
 Core.addNavbarElement("achievements", "/modules/achievements/completed.html");
 Core.spawnElementFromFile("/modules/achievements/plaqueContainer.html");
+
+if(window.debug === undefined) window.debug = {};
+window.debug.achievements = {
+    showPlaque: (ID) => {
+        achievementDisplayQueue[achievementDisplayQueue.length] = ID;
+        achievementShowPlaque();
+    }
+};

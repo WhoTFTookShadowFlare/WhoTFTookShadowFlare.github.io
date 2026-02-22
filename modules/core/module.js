@@ -13,20 +13,25 @@ export function appendChildEnsureScript(parent, child) {
 
 export function reloadScript(script) {
     let clone = document.createElement("script");
-    if(script.src) clone.src = script.src;
-    if(script.id) clone.id = script.id;
-    if(script.text) clone.text = script.text;
-    if(script.type) clone.type = script.type;
+    for(const attr of script.attributes) {
+        let cloneAttr = document.createAttribute(attr.name);
+        cloneAttr.value = attr.value;
+        clone.setAttributeNode(cloneAttr);
+    }
     script.replaceWith(clone);
 }
 
-export function spawnElementFromFile(path) {
+export function spawnElementFromFile(path, parent = null) {
+    if(parent === null) parent = document.body;
     fetch(path)
         .then(response => response.text())
         .then(text => {
-            const doc = Document.parseHTMLUnsafe(text);
-            doc.head.childNodes.forEach(child => appendChildEnsureScript(document.head, child));
-            doc.body.childNodes.forEach(child => appendChildEnsureScript(document.body, child));
+            const spawnDoc = Document.parseHTMLUnsafe(text);
+            const content = document.importNode(spawnDoc.body, true);
+            while(content.childNodes.length > 0) 
+                parent.appendChild(content.childNodes[0]);
+
+            parent.querySelectorAll("script").forEach(script => reloadScript(script));
         });
 }
 
@@ -64,6 +69,9 @@ export function gotoPage(page) {
     DIV_PAGE_FAILURE.setAttribute("hidden", "");
     DIV_PAGE_LOADING.removeAttribute("hidden");
 
+    while(DIV_PAGE_DISPLAY.childNodes.length > 0)
+        DIV_PAGE_DISPLAY.childNodes[0].remove();
+
     fetch(page)
         .then(response => {
             if(!response.ok) {
@@ -81,15 +89,26 @@ export function gotoPage(page) {
 
             DIV_PAGE_LOADING.setAttribute("hidden", "");
             DIV_PAGE_DISPLAY.removeAttribute("hidden");
+
+            window.history.pushState({}, "", page);
         })
         .catch(reason => {
             console.error(reason.toString());
             DIV_PAGE_LOADING.setAttribute("hidden", "");
             DIV_PAGE_FAILURE.removeAttribute("hidden");
+            setTitle(reason.statusCode);
         });
-    
-    while(DIV_PAGE_DISPLAY.childNodes.length > 0)
-        DIV_PAGE_DISPLAY.childNodes[0].remove();
+}
+
+export function setTitle(title) {
+    document.getElementById("title").innerText = title;
 }
 
 addNavbarElement("home", "/pages/home.html");
+
+if(window.debug === undefined) window.debug = {};
+window.debug.core = {
+    gotoPage: gotoPage,
+    spawnElementFromFile: spawnElementFromFile,
+    setTitle: setTitle
+};

@@ -1,6 +1,6 @@
 const SCRIPT = document.getElementById("loadSite");
+const GOTO = SCRIPT.getAttribute("from");
 
-const MOD_CORE = document.getElementById("module_core");
-if(MOD_CORE == null) {
-    window.location.replace("/index.html?goto=test");
+if(document.getElementById("module_core") == null) {
+    window.location.href = `/index.html?goto=${GOTO}`;
 }
