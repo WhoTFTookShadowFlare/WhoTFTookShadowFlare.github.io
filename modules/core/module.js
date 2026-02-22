@@ -15,7 +15,8 @@ export function reloadScript(script) {
     let clone = document.createElement("script");
     for(const attr of script.attributes) {
         let cloneAttr = document.createAttribute(attr.name);
-        cloneAttr.value = attr.value;
+        if(attr.name == "src") cloneAttr.value = attr.value + `?t=${new Date().getTime()}`;
+        else cloneAttr.value = attr.value;
         clone.setAttributeNode(cloneAttr);
     }
     script.replaceWith(clone);
