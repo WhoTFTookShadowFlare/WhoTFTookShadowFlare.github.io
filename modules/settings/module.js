@@ -64,4 +64,4 @@ document.addEventListener(OptionChangedEvent.EVENT_NAME, (event) => {
     }
 });
 
-Navbar.addNavbarEntry("settings", "/modules/settings/configPage.html", "/modules/settings/navbar.css");
+Navbar.addNavbarEntry("settings", "/modules/settings/configPage.html", "/modules/settings/navbar.css", 9999);

@@ -83,7 +83,7 @@ document.addEventListener(AchievementGetEvent.EVENT_NAME, (evt) => {
     if(achievementPlaqueCount < MAX_VISIBLE_PLAQUES) achievementShowPlaque();
 });
 
-Navbar.addNavbarEntry("achievements", "/modules/achievements/completed.html", "/modules/achievements/navbar.css");
+Navbar.addNavbarEntry("achievements", "/modules/achievements/completed.html", "/modules/achievements/navbar.css", 1);
 Core.spawnElementFromFile("/modules/achievements/plaqueContainer.html");
 
 if(window.debug === undefined) window.debug = {};

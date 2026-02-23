@@ -22,41 +22,11 @@
 
 body {
     background-image: var(--bg-current);
+    background-repeat: no-repeat;
+    background-size: auto;
     color: var(--text-current);
     width: 100vw;
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: scroll;
-}
-
-#navbar {
-    position: sticky;
-    top: 0px;
-    left: 0px;
-    width: 100%;
-    height: calc(5vh * var(--ui-scale));
-
-    overflow-x: scroll;
-    overflow-y: hidden;
-
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-}
-
-#navbar > .navbar_entry {
-    height: 100%;
-    aspect-ratio: 1;
-}
-
-#navbar > .navbar_entry > div {
-    height: 100%;
-    width: 100%;
-}
-
-#navbar_settings > div {
-    background-image: url("/icon_settings.svg");
-    background-size: cover;
-    background-repeat: no-repeat;
 }

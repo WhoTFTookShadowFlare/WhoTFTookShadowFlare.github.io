@@ -1,0 +1,5 @@
+#navbar_achievements > div {
+    background-image: url("/modules/achievements/navbar_icon.png");
+    background-repeat: no-repeat;
+    background-size: auto;
+}

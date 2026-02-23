@@ -1,0 +1,9 @@
+#navbar_settings {
+    margin-left: auto;
+}
+
+#navbar_settings > div {
+    background-image: url("/modules/settings/navbar_icon.png");
+    background-repeat: no-repeat;
+    background-size: auto;
+}
