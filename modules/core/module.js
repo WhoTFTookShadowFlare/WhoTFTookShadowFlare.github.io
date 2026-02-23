@@ -24,7 +24,7 @@ export function reloadScript(script) {
 
 export function spawnElementFromFile(path, parent = null) {
     if(parent === null) parent = document.body;
-    fetch(path)
+    return fetch(path)
         .then(response => response.text())
         .then(text => {
             const spawnDoc = Document.parseHTMLUnsafe(text);
@@ -34,20 +34,6 @@ export function spawnElementFromFile(path, parent = null) {
 
             parent.querySelectorAll("script").forEach(script => reloadScript(script));
         });
-}
-
-const NAVBAR_BUTTON_TEMPLATE = document.getElementById("template_navbar_button");
-const DIV_NAVBAR = document.getElementById("navbar");
-export function addNavbarElement(cssIDSuffix, leadsTo) {
-    var instance = NAVBAR_BUTTON_TEMPLATE.content.cloneNode(true).querySelector("button");
-    
-    var attrNode = document.createAttribute("id");
-    attrNode.value = `navbar_${cssIDSuffix}`;
-    instance.setAttributeNode(attrNode);
-
-    instance.addEventListener("click", (evt) => gotoPage(leadsTo));
-
-    DIV_NAVBAR.appendChild(instance);
 }
 
 class PageLoadError extends Error {
@@ -104,8 +90,6 @@ export function gotoPage(page) {
 export function setTitle(title) {
     document.getElementById("title").innerText = title;
 }
-
-addNavbarElement("home", "/pages/home.html");
 
 if(window.debug === undefined) window.debug = {};
 window.debug.core = {

@@ -1,4 +1,5 @@
 import * as Core from "/modules/core/module.js";
+import * as Navbar from "/modules/navbar/module.js";
 
 export class AchievementGetEvent extends Event {
     static EVENT_NAME = "achievementGet";
@@ -82,7 +83,7 @@ document.addEventListener(AchievementGetEvent.EVENT_NAME, (evt) => {
     if(achievementPlaqueCount < MAX_VISIBLE_PLAQUES) achievementShowPlaque();
 });
 
-Core.addNavbarElement("achievements", "/modules/achievements/completed.html");
+Navbar.addNavbarEntry("achievements", "/modules/achievements/completed.html", "/modules/achievements/navbar.css");
 Core.spawnElementFromFile("/modules/achievements/plaqueContainer.html");
 
 if(window.debug === undefined) window.debug = {};

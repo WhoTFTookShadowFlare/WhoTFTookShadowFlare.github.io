@@ -1,4 +1,5 @@
 import * as Core from "/modules/core/module.js";
+import * as Navbar from "/modules/navbar/module.js";
 
 export class OptionChangedEvent extends Event {
     static EVENT_NAME = "optionChanged";
@@ -63,4 +64,4 @@ document.addEventListener(OptionChangedEvent.EVENT_NAME, (event) => {
     }
 });
 
-Core.addNavbarElement("settings", "/modules/settings/configPage.html");
+Navbar.addNavbarEntry("settings", "/modules/settings/configPage.html", "/modules/settings/navbar.css");

@@ -8,12 +8,12 @@ function loadModule(moduleName) {
     document.head.appendChild(script);
 };
 
-const MODULES = [ "core", "settings", "achievements" ];
+const MODULES = [ "core", "navbar", "settings", "achievements" ];
 MODULES.forEach((mod) => {
     loadModule(mod);
 });
 
-let goingTo = "/pages/home.html";
+let goingTo = "/pages/home/home.html";
 
 const url = new URL(window.location.toString());
 for(const [key, value] of url.searchParams) {
