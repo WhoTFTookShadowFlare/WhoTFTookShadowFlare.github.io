@@ -29,10 +29,14 @@ export function spawnElementFromFile(path, parent = null) {
         .then(text => {
             const spawnDoc = Document.parseHTMLUnsafe(text);
             const content = document.importNode(spawnDoc.body, true);
-            while(content.childNodes.length > 0) 
-                parent.appendChild(content.childNodes[0]);
+            while(content.childNodes.length > 0) {
+                if(typeof(content.childNodes[0].querySelectorAll) === "function")
+                    content.childNodes[0].querySelectorAll("script").forEach(script => reloadScript(script));
+                let child = content.childNodes[0];
+                parent.appendChild(child);
+                if(child instanceof HTMLScriptElement) reloadScript(child);
+            }
 
-            parent.querySelectorAll("script").forEach(script => reloadScript(script));
         });
 }
 
