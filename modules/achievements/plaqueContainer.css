@@ -1,0 +1,88 @@
+#module_achievement_plaqueContainer {
+    position: absolute;
+    width: 50vmin;
+    height: 100vmin;
+    top: 0px;
+    left: 0px;
+    pointer-events: none;
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+@keyframes achievementAnimation {
+    0% {
+        left: -100%;
+    }
+
+    10% {
+        left: 0%;
+    }
+
+    90% {
+        left: 0%;
+    }
+
+    100% {
+        left: -100%;
+    }
+}
+
+#module_achievement_plaqueContainer > div.achievementPlaque {
+    position: relative;
+
+    animation: achievementAnimation 5s ease-in 0s;
+    animation-iteration-count: infinite;
+
+    width: 100%;
+    aspect-ratio: calc(4 / 1);
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+div.achievementPlaque > div.achievementIcon {
+    height: 100%;
+    aspect-ratio: 1;
+}
+
+div.achievementPlaque > div.achievementDetails {
+    flex-grow: 1;
+    height: 100%;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+
+    overflow: hidden;
+}
+
+div.achievementPlaque > div.achievementDetails > div.achievementName {
+    height: 25%;
+}
+
+div.achievementPlaque > div.achievementDetails > div.achievementDescription {
+    flex-grow: 1;
+}
+
+div.achievementPlaque > div.achievementDetails > div.achievementName,
+div.achievementPlaque > div.achievementDetails > div.achievementDescription {
+    width: 100%;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

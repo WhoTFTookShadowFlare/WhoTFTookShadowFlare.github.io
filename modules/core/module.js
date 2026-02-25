@@ -36,7 +36,6 @@ export function spawnElementFromFile(path, parent = null) {
                 parent.appendChild(child);
                 if(child instanceof HTMLScriptElement) reloadScript(child);
             }
-
         });
 }
 
@@ -93,6 +92,17 @@ export function gotoPage(page) {
 
 export function setTitle(title) {
     document.getElementById("title").innerText = title;
+}
+
+export class SaveDataEvent extends Event {
+    static EVENT_NAME = "saveData";
+    constructor() {
+        super(SaveDataEvent.EVENT_NAME);
+    }
+}
+
+export function saveData() {
+    document.dispatchEvent(new SaveDataEvent());
 }
 
 if(window.debug === undefined) window.debug = {};

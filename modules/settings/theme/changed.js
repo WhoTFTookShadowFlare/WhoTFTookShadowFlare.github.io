@@ -10,7 +10,7 @@ themeChangeAnimation.style.animationDirection = goingLightTheme ? "normal" : "re
 themeChangeAnimation.onanimationend = (event) => {
     themeChangeAnimation.remove();
     themeChangeScript.remove();
-    if(goingLightTheme) Achievements.awardAchievement(Achievements.ACHIEVEMENT_ENABLE_LIGHT_THEME);
+    if(goingLightTheme) Achievements.awardAchievement(Achievements.ENABLE_LIGHT_THEME);
 
     if(!goingLightTheme) {
         document.body.style.setProperty("--bg-current", "var(--bg-dark)");
