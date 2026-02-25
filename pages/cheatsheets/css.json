@@ -1,0 +1,6 @@
+{
+    "pointer-events": {
+        "description": "How to handle the mouse on the area of this element",
+        "example": ""
+    }
+}

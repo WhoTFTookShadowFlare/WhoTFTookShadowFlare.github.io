@@ -1,0 +1,18 @@
+{
+    "template": {
+        "description": "Allows creation of common elements many times.",
+        "example": "This table, and all the tables for each cheatsheet."
+    },
+    "script": {
+        "description": "Runs a given script<br>Best to set type to \"module\" for import/export support.",
+        "example": "This table was made using JavaScript and a template."
+    },
+    "link": {
+        "description": "Links an external file into the one with a <a href=\"#cheatsheet_link\">&lt;link&gt;</a> tag. <br>Mostly used for linking CSS for making HTML look good.",
+        "example": "<a href=\"#cheatsheet_link\">&lt;link rel=\"stylesheet\" href=\"/path/to/file.css\"></a>"
+    },
+    "div": {
+        "description": "Defines a box that can contain other elements including more <a href=\"#cheatsheet_div\">&lt;div&gt;</a>s",
+        "example": ""
+    }
+}
