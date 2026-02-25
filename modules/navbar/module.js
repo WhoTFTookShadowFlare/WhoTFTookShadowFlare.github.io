@@ -3,21 +3,62 @@ import * as Core from "/modules/core/module.js"
 const NAVBAR_ID_PREFIX = "navbar_";
 export const POSITION_DONT_CARE = 0;
 
-export function addNavbarEntry(IDSuffix, leadsTo, stylesheetPath, atIndex = POSITION_DONT_CARE) {
-    let entry = NAVBAR_ENTRY_TEMPLATE.cloneNode(true).content.cloneNode(true).querySelector("*");
+export class NavbarEntry {
+    #IDSuffix;
+    #leadsTo;
+    constructor(IDSuffix, leadsTo) {
+        this.#IDSuffix = IDSuffix;
+        this.#leadsTo = leadsTo;
+    }
 
-    entry.id = `${NAVBAR_ID_PREFIX}${IDSuffix}`;
+    get IDSuffix() {
+        return this.#IDSuffix;
+    }
 
-    entry.addEventListener("click", (evt) => Core.gotoPage(leadsTo));
+    get leadsTo() {
+        return this.#leadsTo;
+    }
+}
+
+export function addNavbarEntry(entry, stylesheetPath, atIndex = POSITION_DONT_CARE) {
+    let entryBtn = NAVBAR_ENTRY_TEMPLATE.cloneNode(true).content.cloneNode(true).querySelector("*");
+
+    entryBtn.id = `${NAVBAR_ID_PREFIX}${entry.IDSuffix}`;
+
+    entryBtn.addEventListener("click", (evt) => Core.gotoPage(entry.leadsTo));
 
     let css = document.createElement("link");
     css.rel = "stylesheet";
     css.href = stylesheetPath;
     NAVBAR.parentNode.appendChild(css);
 
-    if(atIndex != POSITION_DONT_CARE) entry.style.setProperty("order", atIndex);
-    NAVBAR.appendChild(entry);
-    return entry;
+    if(atIndex != POSITION_DONT_CARE) entryBtn.style.setProperty("order", atIndex);
+    NAVBAR.appendChild(entryBtn);
+    return entryBtn;
+}
+
+export function addNavbarDropdown(IDSuffix, stylesheetPath, entries, atIndex = POSITION_DONT_CARE) {
+    let entryMenu = NAVBAR_DROPDOWN.cloneNode(true).content.cloneNode(true).querySelector("*");
+    entryMenu.id = `${NAVBAR_ID_PREFIX}${IDSuffix}`;
+
+    let css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = stylesheetPath;
+    NAVBAR.parentNode.appendChild(css);
+
+    const entryMenuList = entryMenu.querySelector(".dropdown_entry_list");
+
+    for(const dropdownEntryIdx in entries) {
+        const dropdownEntry = entries[dropdownEntryIdx];
+        let entryInstance = NAVBAR_DROPDOWN_ENTRY.cloneNode(true).content.cloneNode(true).querySelector("*");
+        entryInstance.id = `${NAVBAR_ID_PREFIX}${IDSuffix}_${dropdownEntry.IDSuffix}`;
+        entryInstance.addEventListener("click", (evt) => Core.gotoPage(dropdownEntry.leadsTo));
+        entryMenuList.appendChild(entryInstance);
+    }
+
+    if(atIndex != POSITION_DONT_CARE) entryMenu.style.setProperty("order", atIndex);
+    NAVBAR.appendChild(entryMenu);
+    return entryMenu;
 }
 
 export function getNavbarEntry(IDSuffix) {
@@ -26,10 +67,15 @@ export function getNavbarEntry(IDSuffix) {
 
 await Core.spawnElementFromFile("/modules/navbar/navbar.html");
 const NAVBAR = document.getElementById("navbar");
-const NAVBAR_LEFT = document.getElementById("navbar_left");
-const NAVBAR_RIGHT = document.getElementById("navbar_right");
 const NAVBAR_ENTRY_TEMPLATE = document.getElementById("template_navbar_button");
+const NAVBAR_DROPDOWN = document.getElementById("template_navbar_dropdown");
+const NAVBAR_DROPDOWN_ENTRY = document.getElementById("template_navbar_dropdown_entry");
 
 NAVBAR.parentElement.insertBefore(NAVBAR, NAVBAR.parentElement.firstChild);
 
-addNavbarEntry("home", "/pages/home/home.html", "/pages/home/navbar.css", -9999);
+addNavbarEntry(new NavbarEntry("home", "/pages/home/home.html"), "/pages/home/navbar.css", -9999);
+addNavbarDropdown("cheatsheets", "/pages/cheatsheets/navbar.css", [
+    new NavbarEntry("html", "/pages/cheatsheets/html.html"),
+    new NavbarEntry("css", "/pages/cheatsheets/css.html"),
+    new NavbarEntry("js", "/pages/cheatsheets/js.html")
+], -9998);

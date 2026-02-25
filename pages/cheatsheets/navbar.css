@@ -1,0 +1,19 @@
+#navbar_cheatsheets,
+#navbar_cheatsheets_html,
+#navbar_cheatsheets_css,
+#navbar_cheatsheets_js {
+    background-repeat: no-repeat;
+    background-size: auto;
+}
+
+#navbar_cheatsheets_html {
+    background-image: url("/pages/cheatsheets/icon_html.png");
+}
+
+#navbar_cheatsheets_css {
+    background-image: url("/pages/cheatsheets/icon_css.png");
+}
+
+#navbar_cheatsheets_js {
+    background-image: url("/pages/cheatsheets/icon_js.png");
+}

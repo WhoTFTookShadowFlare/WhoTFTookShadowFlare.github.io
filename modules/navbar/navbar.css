@@ -5,8 +5,7 @@
     width: 100%;
     height: calc(6vh * var(--ui-scale));
 
-    overflow-x: scroll;
-    overflow-y: hidden;
+    overflow: visible;
 
     display: flex;
     flex-direction: row;
@@ -15,23 +14,51 @@
     align-items: flex-start;
 }
 
-#navbar > .navbar_entry {
+#navbar > .navbar_entry,
+#navbar > .navbar_dropdown {
     height: 90%;
     aspect-ratio: 1;
     transition: height 0.125s;
+
+    display: block;
+    overflow: visible;
 }
 
-#navbar > .navbar_entry:hover {
+#navbar > .navbar_entry:hover,
+#navbar > .navbar_dropdown:hover {
     height: 100%;
 }
 
-#navbar > .navbar_entry > div {
+#navbar > .navbar_dropdown .dropdown_entry_list {
+    display: none;
+
+    position: relative;
+    width: 100%;
+    max-height: calc(100vh - 6vh * var(--ui-scale));
+    top: 100%;
+
+    overflow: visible;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+#navbar > .navbar_dropdown:hover .dropdown_entry_list {
+    display: block;
+}
+
+#navbar > .navbar_dropdown .navbar_dropdown_entry {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+#navbar > .navbar_entry > div,
+#navbar > .navbar_dropdown > .navbar_dropdown_entry > div {
     height: 100%;
     width: 100%;
 }
 
-#navbar_settings > div {
-    background-image: url("/icon_settings.svg");
-    background-size: cover;
-    background-repeat: no-repeat;
+#navbar > .navbar_dropdown > div.dropdown_entry_list {
+    padding-top: 5px;
 }

@@ -82,7 +82,7 @@ document.addEventListener(Core.SaveDataEvent.EVENT_NAME, (evt) => {
     console.log("SAVED ACHIEVEMENT DATA");
 });
 
-Navbar.addNavbarEntry("achievements", "/modules/achievements/completed.html", "/modules/achievements/navbar.css", 1);
+Navbar.addNavbarEntry(new Navbar.NavbarEntry("achievements", "/modules/achievements/completed.html"), "/modules/achievements/navbar.css", 1);
 Core.spawnElementFromFile("/modules/achievements/plaqueContainer.html", document.documentElement);
 
 if(window.debug === undefined) window.debug = {};
