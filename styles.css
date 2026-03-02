@@ -29,4 +29,7 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: scroll;
+
+    font-family: "Comic Sans MS", monospace;
+    font-size: 1em;
 }
