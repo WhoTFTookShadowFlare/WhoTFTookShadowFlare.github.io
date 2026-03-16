@@ -1,0 +1,19 @@
+table#cheatsheetContent {
+    table-layout: fixed;
+    width: 100%;
+
+    border: solid 2px white;
+    border-collapse: collapse;
+}
+
+table#cheatsheetContent tr,
+table#cheatsheetContent th,
+table#cheatsheetContent td {
+    border: solid 1px white;
+    border-collapse: collapse;
+    padding: 1%;
+}
+
+td.elementName { 
+    text-align: center;
+}

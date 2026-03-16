@@ -20,6 +20,10 @@
     padding: 0px;
 }
 
+html {
+    overscroll-behavior-y: none;
+}
+
 body {
     background-image: var(--bg-current);
     background-repeat: no-repeat;
@@ -32,4 +36,9 @@ body {
 
     font-family: "Comic Sans MS", monospace;
     font-size: 1em;
+}
+
+h1 {
+    width: 100%;
+    text-align: center;
 }

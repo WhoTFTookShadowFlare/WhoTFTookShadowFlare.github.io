@@ -1,3 +1,22 @@
 {
-    
+    "console.log(data)": {
+        "description": "Logs data to the console, if it is an HTML element then it will have a button pointing to the element",
+        "example": "console.log(\"Hello World!\");"
+    },
+    "fetch(location)": {
+        "description": "Gets a file from the internet asynchronously",
+        "example": "This table is generated from a JSON file using fetch"
+    },
+    "import * as &lt;name&gt; from &lt;path&gt;": {
+        "description": "Imports a script. <br><b>NOTE:</b> The script tag must have <i>type=\"module\"</i>. Scripts setup this way cannot pollute the global scope.",
+        "example": "Loading common code many times"
+    },
+    "document.querySelector(query)<br>document.querySelectorAll(query)": {
+        "description": "Query the document for the first or all that fit a css rule respectivly.",
+        "example": "Generating this page has to select elements to set the text properly."
+    },
+    "Node.innerHTML": {
+        "description": "The HTML content of a node, <br><b>NOTE:</b> This will place ANY HTML and run it, take caution when using it.",
+        "example": "This text is set using innerHTML."
+    }
 }

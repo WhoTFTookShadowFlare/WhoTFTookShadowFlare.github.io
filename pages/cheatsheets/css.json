@@ -1,6 +1,10 @@
 {
     "pointer-events": {
         "description": "How to handle the mouse on the area of this element",
-        "example": ""
+        "example": "Some elements are entirely cosmetic and go over other elements, this can prevent it from taking mouse input"
+    },
+    "table-layout": {
+        "description": "Can either be auto or fixed.",
+        "example": "Setting 'table-layout: fixed;' will have the table auto size to the area, making each colum the same width."
     }
 }

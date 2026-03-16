@@ -4,10 +4,10 @@ import * as Achievements from "/modules/achievements/module.js";
 const KEY_ELEMENT_DESCRIPTION = "description";
 const KEY_ELEMENT_EXAMPLE = "example";
 
-const CHEATSHEET_TABLE = document.getElementById("cheatsheetContent");
-const ENTRY_TEMPLATE = document.getElementById("templateCheatSheetEntry");
+const CHEATSHEET_TABLE = document.querySelector("#cheatsheetContent");
+const ENTRY_TEMPLATE = document.querySelector("#templateCheatSheetEntry");
 
-const script = document.getElementById("pageScript");
+const script = document.querySelector("#pageScript");
 
 Core.setTitle(`${script.getAttribute("title")} Cheatsheet`);
 
@@ -16,14 +16,14 @@ const ENTRY_SUFFIX = script.getAttribute("entrySuffix");
 
 const data = await fetch(script.getAttribute("dataLocation"))
     .then(response => {
-
+        if(!response.ok) throw new Core.FetchError(script.getAttribute("dataLocation"), response.status);
         return response.text();
     })
     .then(text => {
         return JSON.parse(text);
     })
     .catch(error => {
-
+        Core.showFatalError(error);
     });
 
 for(const element in data) {

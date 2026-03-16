@@ -13,6 +13,54 @@
     },
     "div": {
         "description": "Defines a box that can contain other elements including more <a href=\"#cheatsheet_div\">&lt;div&gt;</a>s",
-        "example": ""
+        "example": "Organizing elements"
+    },
+    "h1...6": {
+        "description": "Page headers of varying sizes",
+        "example": "Each page has a header stating what that page is for."
+    },
+    "table": {
+        "description": "Allows the creation of tables using <a href=\"#cheatsheet_tr\">&lt;tr&gt;</a>, <a href=\"#cheatsheet_th\">&lt;th&gt;</a>, and <a href=\"#cheatsheet_td\">&lt;td&gt;</a>",
+        "example": "This cheatsheet is built using a table."
+    },
+    "tr": {
+        "description": "Defines a row for the table.",
+        "example": "How do I explain an example for a table."
+    },
+    "th": {
+        "description": "Defines a colum header for the table.",
+        "example": "When the content showing this,"
+    },
+    "td": {
+        "description": "Defines the content of a cell for the table.",
+        "example": "is a table."
+    },
+    "br": {
+        "description": "Ends the line.",
+        "example": "This is a line.<br>This is another using <a href=\"#cheatsheet_br\">&lt;br&gt;</a>."
+    },
+    "i": {
+        "description": "Makes the contained text <i>Italicized</i>.",
+        "example": "See decription."
+    },
+    "em": {
+        "description": "Makes the contained text <em>Italicized</em>,<br> but with technical differences relating to accessability.",
+        "example": "See decription."
+    },
+    "b": {
+        "description": "Makes the contained text <b>Bold</b>.",
+        "example": "See decription."
+    },
+    "details": {
+        "description": "Hides details",
+        "example": "<details><summary>Example</summary>This, is a example.</details>"
+    },
+    "summary": {
+        "description": "Placed directly within <a href=\"#cheatsheet_details\">&lt;details&gt;</a>, and is the text displayed next to the arrow.",
+        "example": "see example for <a href=\"#cheatsheet_details\">&lt;details&gt;</a>"
+    },
+    "del": {
+        "description": "I sure hope no one strikes out the example for this.",
+        "example": "<del>Not again.</del>"
     }
 }

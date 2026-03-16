@@ -39,15 +39,25 @@ export function spawnElementFromFile(path, parent = null) {
         });
 }
 
-class PageLoadError extends Error {
-    constructor(page, statusCode) {
+export class FetchError extends Error {
+    constructor(file, statusCode) {
         super();
-        this.page = page;
+        this.file = file;
         this.statusCode = statusCode;
     }
 
     toString() {
-        return `Failed to load page "${this.page}" with error ${this.statusCode}`;
+        return `Failed to fetch file "${this.file}" with error ${this.statusCode}`;
+    }
+}
+
+class PageLoadError extends FetchError {
+    constructor(page, statusCode) {
+        super(page, statusCode);
+    }
+
+    toString() {
+        return `Failed to load page "${this.file}" with error ${this.statusCode}`;
     }
 }
 
@@ -83,11 +93,18 @@ export function gotoPage(page) {
             window.history.pushState({}, "", page);
         })
         .catch(reason => {
-            console.error(reason.toString());
-            DIV_PAGE_LOADING.setAttribute("hidden", "");
-            DIV_PAGE_FAILURE.removeAttribute("hidden");
-            setTitle(reason.statusCode);
+            showFatalError(reason);
         });
+}
+
+export function showFatalError(error) {
+    if(!(error instanceof Error)) return;
+    setTitle(error.statusCode);
+    DIV_PAGE_DISPLAY.hidden = true;
+    DIV_PAGE_LOADING.hidden = true;
+    DIV_PAGE_FAILURE.hidden = false;
+
+    DIV_PAGE_FAILURE.querySelector("#loadErrorString").innerHTML = error.toString();
 }
 
 export function setTitle(title) {
