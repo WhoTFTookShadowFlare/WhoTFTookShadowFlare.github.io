@@ -79,3 +79,4 @@ addNavbarDropdown("cheatsheets", "/pages/cheatsheets/navbar.css", [
     new NavbarEntry("css", "/pages/cheatsheets/css.html"),
     new NavbarEntry("js", "/pages/cheatsheets/js.html")
 ], -9998);
+addNavbarEntry(new NavbarEntry("portfolio", "/pages/portfolio/portfolio.html"), "/pages/portfolio/navbar.css", -9997);

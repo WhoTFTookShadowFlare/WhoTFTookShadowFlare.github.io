@@ -42,3 +42,8 @@ h1 {
     width: 100%;
     text-align: center;
 }
+
+#siteMainArea,
+#siteMainArea > div {
+    min-height: calc(100vh - calc(6vh * var(--ui-scale)));
+}
