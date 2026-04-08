@@ -21,6 +21,9 @@ export class NavbarEntry {
 }
 
 export function addNavbarEntry(entry, stylesheetPath, atIndex = POSITION_DONT_CARE) {
+    if(!(entry instanceof NavbarEntry)) throw new TypeError("entry is not of type NavbarEntry");
+    if(!Number.isFinite(atIndex)) throw new TypeError("atIndex must be an int");
+
     let entryBtn = NAVBAR_ENTRY_TEMPLATE.cloneNode(true).content.cloneNode(true).querySelector("*");
 
     entryBtn.id = `${NAVBAR_ID_PREFIX}${entry.IDSuffix}`;
@@ -38,6 +41,12 @@ export function addNavbarEntry(entry, stylesheetPath, atIndex = POSITION_DONT_CA
 }
 
 export function addNavbarDropdown(IDSuffix, stylesheetPath, entries, atIndex = POSITION_DONT_CARE) {
+    if(!Number.isFinite(atIndex)) throw new TypeError("atIndex must be an int");
+    if(!Array.isArray(entries)) throw new TypeError("entries must be an Array[NavbarEntry]");
+    entries.forEach(element => {
+        if(!(element instanceof NavbarEntry)) throw new TypeError("entries must be an Array[NavbarEntry]");
+    });
+
     let entryMenu = NAVBAR_DROPDOWN.cloneNode(true).content.cloneNode(true).querySelector("*");
     entryMenu.id = `${NAVBAR_ID_PREFIX}${IDSuffix}`;
 
