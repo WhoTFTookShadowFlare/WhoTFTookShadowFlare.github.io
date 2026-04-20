@@ -8,7 +8,12 @@ function loadModule(moduleName) {
     document.head.appendChild(script);
 };
 
-const MODULES = [ "core", "navbar", "settings", "achievements" ];
+const MODULES = [
+    "core",
+    "navbar",
+    "settings",
+    // "achievements"
+];
 MODULES.forEach((mod) => {
     loadModule(mod);
 });

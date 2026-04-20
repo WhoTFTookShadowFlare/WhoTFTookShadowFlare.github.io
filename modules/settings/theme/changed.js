@@ -1,5 +1,5 @@
 import * as Settings from "/modules/settings/module.js";
-import * as Achievements from "/modules/achievements/module.js";
+// import * as Achievements from "/modules/achievements/module.js";
 
 var goingLightTheme = Settings.getTheme() == Settings.Theme.LIGHT;
 
@@ -10,7 +10,7 @@ themeChangeAnimation.style.animationDirection = goingLightTheme ? "normal" : "re
 themeChangeAnimation.onanimationend = (event) => {
     themeChangeAnimation.remove();
     themeChangeScript.remove();
-    if(goingLightTheme) Achievements.awardAchievement(Achievements.ENABLE_LIGHT_THEME);
+    // if(goingLightTheme) Achievements.awardAchievement(Achievements.ENABLE_LIGHT_THEME);
 
     if(!goingLightTheme) {
         document.body.style.setProperty("--bg-current", "var(--bg-dark)");

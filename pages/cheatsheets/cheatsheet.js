@@ -1,5 +1,5 @@
 import * as Core from "/modules/core/module.js";
-import * as Achievements from "/modules/achievements/module.js";
+// import * as Achievements from "/modules/achievements/module.js";
 
 const KEY_ELEMENT_DESCRIPTION = "description";
 const KEY_ELEMENT_EXAMPLE = "example";
