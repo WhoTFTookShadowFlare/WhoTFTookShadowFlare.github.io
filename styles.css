@@ -4,6 +4,11 @@
     initial-value: 1.0;
 }
 
+@font-face {
+    font-family: "ComicSans";
+    src: url("/fonts/comic.ttf") format("truetype");
+}
+
 :root {
     --bg-angle: 50deg;
     --bg-light: linear-gradient(var(--bg-angle), #ffffff, #c4c4c4);
@@ -34,7 +39,7 @@ body {
     overflow-x: hidden;
     overflow-y: scroll;
 
-    font-family: "Comic Sans MS", monospace;
+    font-family: "ComicSans", monospace;
     font-size: 1em;
 }
 
