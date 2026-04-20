@@ -11,12 +11,52 @@
         "description": "Imports a script. <br><b>NOTE:</b> The script tag must have <i>type=\"module\"</i>. Scripts setup this way cannot pollute the global scope.",
         "example": "Loading common code many times"
     },
-    "document.querySelector(query)<br>document.querySelectorAll(query)": {
-        "description": "Query the document for the first or all that fit a css rule respectivly.",
+    "Node.querySelector(query)": {
+        "description": "Query the document for the first that fits a css rule respectivly.",
         "example": "Generating this page has to select elements to set the text properly."
+    },
+    "Node.querySelectorAll(query)": {
+        "description": "Query the document for all the nodes that fits a css rule respectivly.",
+        "example": "See <a href=\"#cheatsheet_Node.querySelector(query)\">Node.querySelector</a>"
     },
     "Node.innerHTML": {
         "description": "The HTML content of a node, <br><b>NOTE:</b> This will place ANY HTML and run it, take caution when using it.",
         "example": "This text is set using innerHTML."
+    },
+    "Array.forEach(func)": {
+        "description": "Runs the provided function for each element in the array.",
+        "example": "[ 1, 2, 3 ].forEach(val => console.log(val));"
+    },
+    "JSON.parse(string)": {
+        "description": "Parses the string and tries to convert it to a JavaScript Object",
+        "example": "Too many use cases to list here."
+    },
+    "JSON.stringify(any)": {
+        "description": "Turns an object into JSON",
+        "example": "Data serialization."
+    },
+    "Node.setAttribute(string, any)": {
+        "description": "Sets a custom attribute on a Node.",
+        "example": ""
+    },
+    "Node.getAttribute(string)": {
+        "description": "Gets the value of an attribute.",
+        "example": ""
+    },
+    "Object.toString()": {
+        "description": "Returns the string representation of anything.",
+        "example": ""
+    },
+    "var instanceof Type": {
+        "description": "Checks if the variable is an <em>instance of</em> the given type.",
+        "example": ""
+    },
+    "Float32Array": {
+        "description": "A special array that can only store 32-bit floats.",
+        "example": ""
+    },
+    "isNaN(any)": {
+        "description": "Checks if the argument is not a number.",
+        "example": "Use it for type checking."
     }
 }

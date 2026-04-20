@@ -6,5 +6,57 @@
     "table-layout": {
         "description": "Can either be auto or fixed.",
         "example": "Setting 'table-layout: fixed;' will have the table auto size to the area, making each colum the same width."
+    },
+    "background-color": {
+        "description": "Sets the background to solid color",
+        "example": ""
+    },
+    "background-image": {
+        "description": "Sets the background to an image",
+        "example": ""
+    },
+    "background-repeat": {
+        "description": "Sets how the background should repeat (if needed).",
+        "example": "Repeating textures, the thing that never appears on a website."
+    },
+    "background-size": {
+        "description": "Sets how the background should scale.",
+        "example": "If the image is too big or too small, then it can be the right size."
+    },
+    "image-rendering": {
+        "description": "Changes the pixel interpolarion of an image",
+        "example": ""
+    },
+    "r": {
+        "description": "Sets the radius of an SVG circle. <b>NOTE:</b> This only applies to the SVG &lt;circle&gt; elemnt.",
+        "example": "<svg><circle cx=\"50px\" cy=\"50px\" stroke=\"crimson\" fill=\"crimson\"></circle></svg>"
+    },
+    "aspect-ratio": {
+        "description": "Forces the element to be a specific aspect ratio.",
+        "example": "<div id=\"aspect-ratio-example\">1:1</div>"
+    },
+    "color": {
+        "description": "Sets the font color",
+        "example": ""
+    },
+    "font-family": {
+        "description": "Sets the font used",
+        "example": "<i>I sure wonder where this could be used?</i>"
+    },
+    "position": {
+        "description": "Changes how the element is positioned.",
+        "example": ""
+    },
+    "margin": {
+        "description": "The spacing around the element.",
+        "example": ""
+    },
+    "padding": {
+        "description": "The spacing between the border of this and the child elements.",
+        "example": ""
+    },
+    "opacity": {
+        "description": "Changes the transparency of the element.",
+        "example": "The hardly visible example"
     }
 }
