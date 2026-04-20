@@ -3,17 +3,21 @@
 #navbar_cheatsheets_css,
 #navbar_cheatsheets_js {
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: cover;
+}
+
+#navbar_cheatsheets {
+    background-image: url("/pages/cheatsheets/navbar_icon.svg");
 }
 
 #navbar_cheatsheets_html {
-    background-image: url("/pages/cheatsheets/icon_html.png");
+    background-image: url("/pages/cheatsheets/icon_html.svg");
 }
 
 #navbar_cheatsheets_css {
-    background-image: url("/pages/cheatsheets/icon_css.png");
+    background-image: url("/pages/cheatsheets/icon_css.svg");
 }
 
 #navbar_cheatsheets_js {
-    background-image: url("/pages/cheatsheets/icon_js.png");
+    background-image: url("/pages/cheatsheets/icon_js.svg");
 }

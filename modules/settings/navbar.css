@@ -3,7 +3,7 @@
 }
 
 #navbar_settings > div {
-    background-image: url("/modules/settings/navbar_icon.png");
+    background-image: url("/modules/settings/navbar_icon.svg");
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: cover;
 }

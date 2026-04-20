@@ -1,5 +1,5 @@
 #navbar_home > div {
-    background-image: url("/pages/home/navbar_icon.png");
+    background-image: url("/pages/home/navbar_icon.svg");
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: cover;
 }
