@@ -15,10 +15,6 @@
         "description": "Defines a box that can contain other elements including more <a href=\"#cheatsheet_div\">&lt;div&gt;</a>s",
         "example": "Organizing elements"
     },
-    "h1...6": {
-        "description": "Page headers of varying sizes",
-        "example": "Each page has a header stating what that page is for."
-    },
     "table": {
         "description": "Allows the creation of tables using <a href=\"#cheatsheet_tr\">&lt;tr&gt;</a>, <a href=\"#cheatsheet_th\">&lt;th&gt;</a>, and <a href=\"#cheatsheet_td\">&lt;td&gt;</a>",
         "example": "This cheatsheet is built using a table."

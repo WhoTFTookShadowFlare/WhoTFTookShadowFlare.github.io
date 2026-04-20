@@ -31,7 +31,7 @@ for(const element in data) {
     const elementExmp = data[element][KEY_ELEMENT_EXAMPLE];
 
     const entry = ENTRY_TEMPLATE.cloneNode(true).content.cloneNode(true).querySelector("*");
-    entry.setAttribute("id", `cheatsheet_${element}`);
+    entry.setAttribute("id", `cheatsheet_${element.replace(/[\.\(\)]/g, '_')}`);
 
     const entryName = entry.querySelector(".elementName");
     const entryDesc = entry.querySelector(".elementDescription");

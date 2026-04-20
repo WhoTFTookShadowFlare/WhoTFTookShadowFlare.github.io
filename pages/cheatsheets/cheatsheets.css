@@ -16,4 +16,34 @@ table#cheatsheetContent td {
 
 td.elementName { 
     text-align: center;
+
+    line-break: anywhere;
+}
+
+tr#cheatsheet_Node_querySelectorAll_query_ > .elementExample,
+tr#cheatsheet_Array_forEach_func_ > .elementExample,
+tr#cheatsheet_console_log_data_ > .elementExample {
+    line-break: anywhere;
+}
+
+tr#cheatsheet_background-color > td.elementExample {
+    background-color: crimson;
+}
+
+tr#cheatsheet_background-image > td.elementExample {
+    /* TODO: get a good image */
+}
+
+svg > circle {
+    r: 50px;
+}
+
+#aspect-ratio-example {
+    aspect-ratio: 1 / 1;
+    text-align: center;
+    background-color: crimson;
+}
+
+tr#cheatsheet_opacity > td.elementExample {
+    opacity: 15%;
 }
